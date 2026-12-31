@@ -19,7 +19,7 @@ MCP（Model Context Protocol）让 AI 客户端按需读取外部资料和工具
 
 ## 服务器能力
 
-独立 MCP 包提供八个只读工具：
+独立 MCP 包提供十三个只读工具：
 
 - `list_docs`：列出全部公开文档。
 - `read_doc`：按 slug 读取单篇文档，例如 `codestar-framework`、`api/functions`、`community/github-community`。
@@ -29,6 +29,11 @@ MCP（Model Context Protocol）让 AI 客户端按需读取外部资料和工具
 - `find_code_examples`：查找文档中的代码块、命令和配置示例。
 - `list_source_files`：列出用户通过 `--source-dir` 主动挂载的本地源码文件。
 - `read_source_file`：读取挂载目录内的单个源码文件，并阻止目录穿越、敏感文件和超大文件。
+- `search_source`：在挂载源码中按文本或正则搜索，并返回文件与行号。
+- `analyze_plugin`：提取插件入口、插件头、Hook、Ajax、主题依赖、设置项、数据库和安全信号。
+- `validate_plugin`：按照子比主题插件制作指南输出规范问题和证据位置，默认返回紧凑结果，可用 `include_analysis` 请求完整分析。
+- `plugin_context`：把插件分析、规范问题和相关文档摘要组合成开发 Agent 的上下文。
+- `rea_handoff`：生成交给本机 REA MCP 的二进制、压缩包和应用包分析清单。
 
 同时提供 `zibll-docs://docs/{slug}` 只读资源 URI。文档首页使用 `zibll-docs://docs/index`。
 
@@ -40,7 +45,11 @@ MCP 默认只读取随包发布的本站文档。需要参考你自己的子比�
 npx -y zibll-docs-mcp --source-dir /path/to/主题插件子主题
 ```
 
-只有显式挂载后，`list_source_files` 和 `read_source_file` 才可用。插件和 MCP 不会编辑、上传或持久化这些文件，也不能读取挂载目录之外的路径。
+只有显式挂载后，本地源码工具才可用。建议挂载同时包含 `zibll` 主题和 `子比主题插件合集` 的共同父目录。插件和 MCP 不会编辑、上传或持久化这些文件，也不能读取挂载目录之外的路径。
+
+`validate_plugin` 是静态检查器。它会检查插件头、ABSPATH 防直访、`zib_require_end` 加载时机、Ajax nonce、游客接口、输入清洗、输出转义、数据库准备、计划任务清理和独立 option key。结果仍需结合实际业务和运行时测试确认。
+
+如果插件包含压缩包、PHAR、WASM、原生库或应用包，可以先调用 `rea_handoff`，再用结果中的 `absolutePath` 调用本机 REA 的 `open_binary`，随后使用对应的只读分析工具。MCP 负责 WordPress/PHP/子比规范，REA 负责包结构和二进制证据，两者的结论需要分别保留来源。
 
 ## 更新方式
 

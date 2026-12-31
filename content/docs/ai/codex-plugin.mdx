@@ -22,6 +22,8 @@ Codex 插件把本站开发资料整理成可安装能力：插件携带 Skill �
 ## 插件能力
 
 - 启动本地 `zibll-docs-mcp`，提供文档列表、搜索、单页读取、相关文档包、大纲和代码示例查询。
+- 启动本地源码工具，提供 `search_source`、`analyze_plugin`、`validate_plugin` 和 `plugin_context`。
+- 通过 `rea_handoff` 把插件中的压缩包、PHAR、WASM、原生库和应用包交给本机 REA MCP。
 - 在子比主题、Zibll、Zibpay、Codestar Framework、插件、子主题和迁移任务中优先读取本站资料。
 - 用 Skill 约束工作顺序：先查文档，再读用户项目源码；优先插件、子主题、Hook、Filter 和模板覆盖。
 - MCP 进程只在客户端需要时运行，退出客户端后不会继续占用网站服务器资源。
@@ -61,9 +63,10 @@ args = ["-y", "zibll-docs-mcp"]
 
 1. 让 Codex 使用 `search_docs` 找到任务相关页面。
 2. 使用 `read_docs_bundle` 装载少量相关文档，而不是一次性塞入全文。
-3. 再读取你的实际主题、子主题或插件源码，核对版本和项目差异。
+3. 对目标插件调用 `plugin_context`，再用 `search_source` 和 `read_source_file` 核对实际源码。
 4. 生成代码前确认权限、nonce、数据归属、转义和回滚方案。
-5. 完成后运行项目自己的测试、类型检查或 WordPress 验收步骤。
+5. 完成后调用 `validate_plugin`，修复错误并复核警告，再运行项目自己的测试、类型检查或 WordPress 验收步骤。
+6. 如果 `rea_handoff` 返回文件，先用 REA `open_binary` 打开，再进行对应的只读包或二进制分析。
 
 ## 隐私和安全
 
