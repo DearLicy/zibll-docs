@@ -25,6 +25,9 @@ Use the bundled `zibll-theme-dev` MCP server as the primary documentation source
    - `/docs/source-structure`
 4. Use `read_doc` for known pages and `read_docs_bundle` for related implementation areas.
 5. Use `find_code_examples` for hooks, Ajax actions, configuration arrays, fields, PHP snippets, and template examples.
+6. When a local source directory is mounted, call `plugin_context` for the target plugin before editing, then use `search_source` and `read_source_file` to verify the exact implementation.
+7. Run `validate_plugin` after implementation and resolve every error. Review warnings against the actual business flow instead of suppressing them.
+8. If `rea_handoff` reports archives, PHAR, WASM, native libraries, or application packages, pass its `absolutePath` values to the local REA MCP and keep REA evidence separate from PHP/WordPress findings.
 
 ## Working Rules
 
@@ -33,6 +36,7 @@ Use the bundled `zibll-theme-dev` MCP server as the primary documentation source
 - Keep code compatible with the surrounding WordPress and Zibll PHP style.
 - Preserve existing theme update safety: do not tell users to patch theme core unless they explicitly accept the maintenance cost.
 - Recheck nonce, capability, sanitization, escaping, and data ownership for Ajax, upload, payment, user, and admin actions.
+- Treat static validation as a required pre-review gate, followed by the project's runtime or WordPress checks.
 
 ## Useful Starting Queries
 

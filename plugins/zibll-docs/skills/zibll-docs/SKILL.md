@@ -22,6 +22,8 @@ Use the bundled `zibll-docs` MCP server as the primary documentation source for 
 5. Use `doc_outline` before reading a long page if only one section is relevant.
 6. Use `find_code_examples` when the user asks for sample code, function calls, config arrays, hooks, or short snippets.
 7. If MCP is unavailable, fall back to `https://dearlicy.github.io/zibll-docs/llms.txt`, `https://dearlicy.github.io/zibll-docs/llms-full.txt`, or the static single-page Markdown files under `https://dearlicy.github.io/zibll-docs/docs/{slug}.mdx`.
+8. For a local plugin, call `plugin_context` before implementation, use `search_source` and `read_source_file` to verify code locations, and run `validate_plugin` before reporting completion.
+9. If `rea_handoff` finds binary or packaged artifacts, send the listed paths to the local REA MCP for read-only inspection and cite the REA result separately from source-code analysis.
 
 ## Working Rules
 
